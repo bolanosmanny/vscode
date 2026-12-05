@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph Client[Workbench UI - src/vs/workbench]
+    Action[layoutActions.ts - four Action2 commands]
+    Contract[IEditorGroupsService / IEditorGroupsContainer]
+    Parts[EditorParts and EditorPart]
+    Search[Search, Debug, SCM contributions]
+  end
+  subgraph Foundation[Foundation UI - src/vs/base/browser/ui]
+    Grid[Grid and GridView]
+    Split[BranchNode and SplitView]
+  end
+  Platform[src/vs/platform services: DI, commands, files]
+  Editor[src/vs/editor text editor]
+  Ext[Built-in Git extension via vscode API]
+  Remote[src/vs/server: WebClientServer and remote HTTP]
+  Action --> Contract --> Parts --> Grid --> Split
+  Action --> Platform
+  Parts --> Editor
+  Search --> Platform
+  Ext -. API .-> Client
+  Remote --> Platform

@@ -1,0 +1,25 @@
+classDiagram
+  class Developer
+  class Workspace
+  class EditorPart
+  class EditorGroup
+  class Grid
+  class BranchNode
+  class Sash
+  class View
+  class SearchQuery
+  class SearchResult
+  class DebugSession
+  class Repository
+  Developer --> Workspace : opens
+  Workspace --> EditorPart : displays
+  EditorPart "1" o-- "1..*" EditorGroup : contains
+  EditorPart --> Grid : arranges groups in
+  Grid "1" *-- "1..*" BranchNode : contains
+  BranchNode "1" o-- "1..*" View : positions
+  BranchNode "1" o-- "0..*" Sash : separates adjacent views
+  EditorGroup --> View : appears as
+  Workspace --> SearchQuery : searched by
+  SearchQuery --> SearchResult : produces
+  Workspace --> DebugSession : debugs
+  Workspace --> Repository : may contain

@@ -1,0 +1,9 @@
+flowchart TD
+  Start([Command invoked]) --> Boundary{Nearest boundary exists?}
+  Boundary -- no --> End([No layout change])
+  Boundary -- yes --> Restore[Restore maximized layout if needed]
+  Restore --> Clamp[Clamp delta to adjacent limits]
+  Clamp --> Moved{Nonzero movement?}
+  Moved -- no --> End
+  Moved -- yes --> Save[Layout pair and save proportions]
+  Save --> Updated([Layout updated])

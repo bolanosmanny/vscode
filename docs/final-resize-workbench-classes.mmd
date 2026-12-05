@@ -1,0 +1,17 @@
+classDiagram
+  class IEditorGroupsContainer {
+    <<interface>>
+    +activeGroup
+    +resizeGroup(group, direction, amount) void
+  }
+  class EditorParts {
+    +resizeGroup(group, direction, amount) void
+    -getPart(group) EditorPart
+  }
+  class EditorPart {
+    +resizeGroup(group, direction, amount) void
+    -gridWidget Grid
+  }
+  IEditorGroupsContainer <|.. EditorParts
+  IEditorGroupsContainer <|.. EditorPart
+  EditorParts --> EditorPart : routes by group

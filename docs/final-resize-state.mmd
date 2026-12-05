@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Busy: resizeSash(valid index, finite delta)
+  Busy --> Busy: clamp and resize adjacent pair
+  Busy --> Idle: finally after layout or no movement
+  Idle --> Idle: invalid index or zero/nonfinite delta
+  Busy --> Busy: concurrent mutation rejected

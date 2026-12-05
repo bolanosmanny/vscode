@@ -1,0 +1,8 @@
+flowchart LR
+  Developer[Developer] --> Search([Search Workspace])
+  Developer --> Debug([Start Debug Session])
+  Developer --> Commit([Commit Source Changes])
+  Developer --> Resize([Resize Active Editor Group Toward Side])
+  Git[Git executable] --- Commit
+  Reviewer[Repository reviewer] -. benefits from .-> Commit
+  Resize -. requires .-> Active[Active editor group and adjacent grid boundary]

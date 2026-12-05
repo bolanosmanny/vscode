@@ -1,0 +1,16 @@
+classDiagram
+  class Grid {
+    +resizeViewInDirection(view, direction, amount) void
+  }
+  class GridView {
+    +resizeViewInDirection(location, orientation, before, amount) void
+  }
+  class BranchNode {
+    +resizeSash(index, delta) void
+  }
+  class SplitView {
+    +resizeSash(index, delta) void
+  }
+  Grid --> GridView : delegates
+  GridView --> BranchNode : finds nearest ancestor
+  BranchNode --> SplitView : delegates

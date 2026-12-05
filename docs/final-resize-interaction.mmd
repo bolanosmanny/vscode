@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor Developer
+  participant Action as Registered resize Action2
+  participant Parts as EditorParts
+  participant Part as EditorPart
+  participant Grid
+  participant Tree as GridView
+  participant Branch as BranchNode
+  participant Split as SplitView
+  Developer->>Action: invoke Resize Editor Left
+  Action->>Parts: resizeGroup(activeGroup, LEFT, 60)
+  Parts->>Part: resizeGroup(group, LEFT, 60)
+  Part->>Grid: resizeViewInDirection(groupView, Left, 60)
+  Grid->>Tree: resizeViewInDirection(location, HORIZONTAL, before, 60)
+  loop closest ancestor first
+    Tree->>Tree: find split with left neighbor
+  end
+  alt boundary exists
+    opt maximized
+      Tree->>Tree: exitMaximizedView()
+    end
+    Tree->>Branch: resizeSash(index - 1, -60)
+    Branch->>Split: resizeSash(index - 1, -60)
+    Split->>Split: clamp delta to adjacent min/max
+    Split->>Split: layoutViews and saveProportions
+  else no boundary
+    Tree-->>Action: no change
+  end

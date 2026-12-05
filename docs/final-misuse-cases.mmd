@@ -1,0 +1,15 @@
+flowchart LR
+  Dev[Developer] --> Resize([Resize Active Editor Group])
+  Dev --> Search([Search Workspace])
+  Dev --> Debug([Start Debug Session])
+  Dev --> Commit([Commit Source Changes])
+  Attacker[Attacker or malformed caller] --> Token([Steal remote token])
+  Attacker --> Root([Read outside webview roots])
+  Attacker --> Prefix([Confuse proxy routing])
+  Attacker --> Layout([Corrupt editor layout])
+  Token -. threatens .-> Search
+  Root -. threatens .-> Search
+  Prefix -. threatens .-> Search
+  Layout -. threatens .-> Resize
+  Check[Decoded prefix validation] -->|mitigates| Prefix
+  Clamp[Finite amount and sash clamping] -->|mitigates| Layout

@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Untrusted[Browser and workspace inputs]
+    Browser[Browser URL and headers]
+    Webview[Webview resource URI]
+    Workspace[Workspace settings and files]
+  end
+  subgraph Server[Remote HTTP and authenticated server]
+    Router[HTTP router]
+    Gate[Token gate]
+    Web[WebClientServer]
+    Resource[Resource authorization]
+  end
+  subgraph Host[Host data and execution]
+    Files[(Remote files)]
+    Debug[Debug and Git processes]
+  end
+  subgraph Local[Local workbench trust zone]
+    Command[Registered resize command]
+    Grid[EditorParts, Grid, SplitView]
+  end
+  Browser -->|URL, headers, token| Router --> Gate
+  Gate -->|prefix and locale| Web
+  Webview -->|requested URI| Resource -->|authorized path| Files
+  Workspace -->|config and content| Debug
+  Command -->|fixed direction and 60 px| Grid
